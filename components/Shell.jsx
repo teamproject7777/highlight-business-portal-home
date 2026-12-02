@@ -1,9 +1,15 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Icon, { LogoMark } from './Icons';
 import { nav, company } from './data';
 
-export function Sidebar() {
+function Sidebar({ open, onClose }) {
   return (
-    <aside className="side">
+    <aside className={`side${open ? ' open' : ''}`} aria-label="Sidebar">
+      <button className="side-close" aria-label="Close menu" onClick={onClose}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
       <div className="brand">
         <LogoMark />
         <div className="brand-word">HIGHLIGHT</div>
@@ -15,6 +21,7 @@ export function Sidebar() {
             href="#"
             className={[item.active && 'active', item.logout && 'logout'].filter(Boolean).join(' ')}
             aria-current={item.active ? 'page' : undefined}
+            onClick={onClose}
           >
             <Icon name={item.icon} width={item.active || item.logout ? 1.7 : 1.5} />
             {item.label}
@@ -30,10 +37,10 @@ export function Sidebar() {
   );
 }
 
-export function Topbar() {
+function Topbar({ onMenu, menuOpen }) {
   return (
     <header className="top">
-      <button className="menu" aria-label="Toggle menu">
+      <button className="menu" aria-label="Open menu" aria-expanded={menuOpen} onClick={onMenu}>
         <svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="#1f1f1f" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
           <path d="M2 3h28M2 10h20M2 17h28M2 24h14" />
         </svg>
@@ -51,8 +58,43 @@ export function Topbar() {
             <circle cx="22" cy="15" r="10" /><path d="M2 46c0-12 9-19 20-19s20 7 20 19z" />
           </svg>
         </span>
-        <span><b>{company.user}</b><small>{company.name}</small></span>
+        <span className="user-text"><b>{company.user}</b><small>{company.name}</small></span>
       </div>
     </header>
+  );
+}
+
+/**
+ * Desktop: sidebar sits beside the content; ☰ collapses / expands it.
+ * Mobile (≤ 900px): sidebar is an off-canvas drawer; ☰ opens it, ✕ / backdrop / Esc closes it.
+ */
+export default function AppShell({ children }) {
+  const [open, setOpen] = useState(false);       // mobile drawer
+  const [collapsed, setCollapsed] = useState(false); // desktop
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
+  const toggle = () => {
+    if (window.matchMedia('(max-width: 900px)').matches) setOpen((v) => !v);
+    else setCollapsed((v) => !v);
+  };
+
+  return (
+    <div className={`app${collapsed ? ' collapsed' : ''}`}>
+      <Sidebar open={open} onClose={() => setOpen(false)} />
+      <div className={`backdrop${open ? ' show' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
+      <div className="main">
+        <Topbar onMenu={toggle} menuOpen={open} />
+        {children}
+      </div>
+    </div>
   );
 }
