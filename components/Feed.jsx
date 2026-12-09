@@ -58,8 +58,7 @@ function JobCard({ j, org }) {
 
 export default function Feed() {
   return (
-    <section className="feed" aria-label="Across Highlight">
-      <h2 className="feed-label">Across Highlight</h2>
+    <section className="feed" aria-label="Posts">
       {feed.map((item) => (
         <article key={item.id} className={`post kind-${item.kind}`}>
           <header className="post-head">
