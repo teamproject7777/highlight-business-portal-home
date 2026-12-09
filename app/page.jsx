@@ -3,6 +3,7 @@ import AppShell from '../components/Shell';
 import {
   NewApplicants, UpcomingEvents, OpenRoles, RecentInteractions, FromNetwork, CommunitiesSnapshot,
 } from '../components/Snapshots';
+import Feed from '../components/Feed';
 import { stats, company } from '../components/data';
 
 function StatIcon({ s }) {
@@ -45,6 +46,8 @@ export default function HomePage() {
         <FromNetwork />
         <CommunitiesSnapshot />
       </div>
+
+      <Feed />
     </AppShell>
   );
 }
