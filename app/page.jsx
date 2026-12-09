@@ -1,54 +1,50 @@
 import Icon from '../components/Icons';
 import AppShell from '../components/Shell';
-import HomeTabs from '../components/HomeTabs';
-import { ApplicantsSlider, Interactions, MyCommunities } from '../components/SidePanels';
+import {
+  NewApplicants, UpcomingEvents, OpenRoles, RecentInteractions, FromNetwork, CommunitiesSnapshot,
+} from '../components/Snapshots';
 import { stats, company } from '../components/data';
 
 function StatIcon({ s }) {
   if (s.icon === 'heart') {
     return (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill={s.color} aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill={s.color} aria-hidden="true">
         <path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" />
       </svg>
     );
   }
-  return <Icon name={s.icon} size={28} width={2} color={s.color} />;
+  return <Icon name={s.icon} size={22} width={2} color={s.color} />;
 }
 
 export default function HomePage() {
   return (
     <AppShell>
-      <div className="head">
-        <div>
-          <h1>Home</h1>
-          <p>Welcome back, {company.name} — here&apos;s what&apos;s happening with your jobs, events and posts.</p>
-        </div>
-        <div className="actions">
-          <a href="#" className="btn ghost lg">Create Event</a>
-          <a href="#" className="btn">Post New Job</a>
-        </div>
+      <div className="greet">
+        <h1>Good afternoon, {company.name}</h1>
+        <p>Here&apos;s what needs your attention today.</p>
       </div>
 
-      <section className="card stats">
+      <section className="kpis" aria-label="Summary">
         {stats.map((s) => (
-          <div key={s.label} className="stat">
-            <span className="ico" style={{ background: s.bg }}><StatIcon s={s} /></span>
-            <div><span>{s.label}</span><b>{s.value}</b><em>{s.note}</em></div>
-          </div>
+          <a key={s.label} href="#" className="kpi">
+            <span className="kpi-ico" style={{ background: s.bg }}><StatIcon s={s} /></span>
+            <span className="kpi-txt">
+              <span className="kpi-label">{s.label}</span>
+              <b>{s.value}</b>
+              <em>{s.note}</em>
+            </span>
+          </a>
         ))}
       </section>
 
-      <div className="cols">
-        <div className="col-main">
-          <HomeTabs />
-        </div>
-        <div className="col-side">
-          <ApplicantsSlider />
-          <Interactions />
-        </div>
+      <div className="snaps">
+        <NewApplicants />
+        <UpcomingEvents />
+        <OpenRoles />
+        <RecentInteractions />
+        <FromNetwork />
+        <CommunitiesSnapshot />
       </div>
-
-      <MyCommunities />
     </AppShell>
   );
 }
