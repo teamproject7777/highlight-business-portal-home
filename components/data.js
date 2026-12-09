@@ -110,7 +110,7 @@ export const feed = [
     likes: 15, comments: 1, shares: 2 },
   { id: 'n3', kind: 'news', org: 'Highlight', orgType: 'Official', logo: 'highlight', date: '15 Nov 2026',
     text: 'The Data Science community is now open — follow it to reach new Emirati specialists in data and AI.',
-    image: { src: 'https://images.unsplash.com/photo-1746893538091-35311c25c1de?auto=format&fit=crop&w=1200&q=75', alt: 'The Museum of the Future in Dubai', credit: 'Beth Macdonald / Unsplash' },
+    image: { src: 'https://images.unsplash.com/photo-1687754715959-41fed2161528?auto=format&fit=crop&w=1200&q=75', alt: 'The Museum of the Future with Arabic calligraphy in Dubai', credit: 'Ahmed Aldaie / Unsplash' },
     likes: 24, comments: 0, shares: 5 },
   { id: 'j3', kind: 'job', org: 'Atlas Logistics', orgType: 'Logistics', logo: 'initials', color: '#f2dfc4', date: '1 week ago',
     text: 'Kick-start your career in supply chain with our paid internship programme.',
