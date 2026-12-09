@@ -24,7 +24,7 @@ const Chevron = () => (
 
 export function NewApplicants() {
   return (
-    <Snapshot label="New applicants" count={`+${applicants.length} today`} className="span-7">
+    <Snapshot label="New applicants" count={`+${applicants.length} today`}>
       {applicants.map((a, i) => (
         <a key={a.name} href="#" className="row">
           <span className="av m" style={{ background: tints[i % tints.length] }}>{initials(a.name)}</span>
@@ -43,7 +43,7 @@ export function NewApplicants() {
 export function UpcomingEvents() {
   const upcoming = events.filter((e) => e.registered > 0).slice(0, 3);
   return (
-    <Snapshot label="Upcoming events" className="span-5">
+    <Snapshot label="Upcoming events">
       {upcoming.map((e, k) => (
         <a key={e.title} href="#" className="row">
           <span className="date sm"><small>{e.mon}</small><b>{e.day}</b></span>
@@ -64,7 +64,7 @@ export function UpcomingEvents() {
 export function OpenRoles() {
   const max = Math.max(...jobs.map((j) => j.applicants), 1);
   return (
-    <Snapshot label="Your open roles" count={jobs.length} className="span-7">
+    <Snapshot label="Your open roles" count={jobs.length}>
       {jobs.map((j) => (
         <a key={j.title} href="#" className="row">
           <span className={`dot ${j.status === 'Approved' ? 'ok' : 'wait'}`} title={j.status} />
@@ -85,7 +85,7 @@ export function OpenRoles() {
 
 export function RecentInteractions() {
   return (
-    <Snapshot label="Recent interactions" className="span-5">
+    <Snapshot label="Recent interactions">
       {interactions.map((x, i) => (
         <a key={x.name} href="#" className="row at">
           <span className="av m" style={{ background: tints[(i + 2) % tints.length] }}>
@@ -105,7 +105,7 @@ export function RecentInteractions() {
 
 export function FromNetwork() {
   return (
-    <Snapshot label="From your network" className="span-7">
+    <Snapshot label="From your network">
       {news.filter((n) => !n.own).concat(news.filter((n) => n.own)).slice(0, 3).map((n) => (
         <a key={n.id} href="#" className="row at">
           {n.own ? (
@@ -130,7 +130,7 @@ export function FromNetwork() {
 
 export function CommunitiesSnapshot() {
   return (
-    <Snapshot label="Talent communities" count={communities.length} className="span-5">
+    <Snapshot label="Talent communities" count={communities.length}>
       {communities.map((c, i) => (
         <a key={c.name} href="#" className="row">
           <span className="row-main">

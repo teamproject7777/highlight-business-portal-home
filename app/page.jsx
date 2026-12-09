@@ -1,8 +1,11 @@
 import Icon from '../components/Icons';
 import AppShell from '../components/Shell';
 import {
-  NewApplicants, UpcomingEvents, OpenRoles, RecentInteractions, FromNetwork, CommunitiesSnapshot,
+  NewApplicants, OpenRoles, RecentInteractions, FromNetwork, CommunitiesSnapshot,
 } from '../components/Snapshots';
+
+// "From your network" is hidden for now — flip to true to show it again in the right column.
+const SHOW_FROM_NETWORK = false;
 import Feed from '../components/Feed';
 import { stats, company } from '../components/data';
 
@@ -38,16 +41,21 @@ export default function HomePage() {
         ))}
       </section>
 
-      <div className="snaps">
-        <NewApplicants />
-        <UpcomingEvents />
-        <OpenRoles />
-        <RecentInteractions />
-        <FromNetwork />
-        <CommunitiesSnapshot />
-      </div>
+      <div className="home-grid">
+        {/* Center: posts from across Highlight */}
+        <div className="home-center">
+          <Feed />
+        </div>
 
-      <Feed />
+        {/* Right: business sections */}
+        <aside className="home-side" aria-label="Your business">
+          <NewApplicants />
+          <OpenRoles />
+          <RecentInteractions />
+          <CommunitiesSnapshot />
+          {SHOW_FROM_NETWORK && <FromNetwork />}
+        </aside>
+      </div>
     </AppShell>
   );
 }
