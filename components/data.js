@@ -33,6 +33,7 @@ export const news = [
   {
     id: 1, org: 'win win', own: true, tag: 'YOUR POST', date: '28 Nov 2026',
     text: 'We’re hiring! Four new roles are now open on Highlight — Data Analyst, Marketing Specialist and more. Apply through our company page.',
+    image: { src: 'https://images.unsplash.com/photo-1759844197486-5b3612c7d534?auto=format&fit=crop&w=1200&q=75', alt: 'Two colleagues working together on a laptop in an office', credit: 'Kristina Spremo / Unsplash' },
     comment: { name: 'Khalid Noor', text: '“Is the Data Analyst role open to fresh graduates?”', when: '1h' },
     likes: 24, comments: 6, shares: 3,
   },
@@ -79,11 +80,14 @@ export const communities = [
 
 // Mixed home feed: news, events and jobs from different companies (sample data).
 // Interleaved news → event → job so the feed reads like a timeline.
+// Photos: Unsplash (free under the Unsplash License); jobs have no image.
 export const feed = [
   { id: 'n1', kind: 'news', org: 'Scale AI', orgType: 'Limited Liability Company (LLC)', logo: 'scale', date: '19 Nov 2026',
-    text: 'Even the best investors can be wrong.', image: true, likes: 0, comments: 0, shares: 1 },
+    text: 'Even the best investors can be wrong.',
+    image: { src: 'https://images.unsplash.com/photo-1640184713857-87da4a47102e?auto=format&fit=crop&w=1200&q=75', alt: 'Aerial view of Dubai downtown and the financial centre', credit: 'Kate Trysh / Unsplash' }, likes: 0, comments: 0, shares: 1 },
   { id: 'e1', kind: 'event', org: 'Highlight', orgType: 'Official', logo: 'highlight', date: '2 days ago',
     text: 'Join us for a full day on how AI is reshaping food and water security in the UAE.',
+    image: { src: 'https://images.unsplash.com/photo-1600231295335-a5e1fe98052f?auto=format&fit=crop&w=1200&q=75', alt: 'Date palm trees under a blue sky in Dubai', credit: 'Mohammed Ayman / Unsplash' },
     event: { mon: 'DEC', day: '12', title: 'AI in Food Security Summit', place: 'Dubai World Trade Centre', time: '10:00 AM', registered: 84 },
     likes: 41, comments: 7, shares: 12 },
   { id: 'j1', kind: 'job', org: 'Falcon Data Co.', orgType: 'Information Technology', logo: 'initials', color: '#d5e3e6', date: '3 days ago',
@@ -92,10 +96,12 @@ export const feed = [
     likes: 18, comments: 3, shares: 4 },
   { id: 'n2', kind: 'news', org: 'win win', orgType: 'Your company', logo: 'winwin', own: true, date: '28 Nov 2026',
     text: 'We’re hiring! Four new roles are now open on Highlight — Data Analyst, Marketing Specialist and more. Apply through our company page.',
+    image: { src: 'https://images.unsplash.com/photo-1759844197486-5b3612c7d534?auto=format&fit=crop&w=1200&q=75', alt: 'Two colleagues working together on a laptop in an office', credit: 'Kristina Spremo / Unsplash' },
     comment: { initials: 'KN', name: 'Khalid Noor', text: '“Is the Data Analyst role open to fresh graduates?”', when: '1h' },
     likes: 24, comments: 6, shares: 3 },
   { id: 'e2', kind: 'event', org: 'GreenOasis', orgType: 'Environment and Climate', logo: 'initials', color: '#d9e6cf', date: '4 days ago',
     text: 'An evening meetup for climate professionals and graduates — talks, networking and open roles.',
+    image: { src: 'https://images.unsplash.com/photo-1701712937498-7c25c4b2da47?auto=format&fit=crop&w=1200&q=75', alt: 'Jubail Mangrove Park in Abu Dhabi', credit: 'Vivek Vg / Unsplash' },
     event: { mon: 'DEC', day: '18', title: 'Climate Action Meetup', place: 'Abu Dhabi, Hub71', time: '6:30 PM', registered: 37 },
     likes: 22, comments: 2, shares: 5 },
   { id: 'j2', kind: 'job', org: 'Scale AI', orgType: 'Limited Liability Company (LLC)', logo: 'scale', date: '5 days ago',
@@ -104,6 +110,7 @@ export const feed = [
     likes: 15, comments: 1, shares: 2 },
   { id: 'n3', kind: 'news', org: 'Highlight', orgType: 'Official', logo: 'highlight', date: '15 Nov 2026',
     text: 'The Data Science community is now open — follow it to reach new Emirati specialists in data and AI.',
+    image: { src: 'https://images.unsplash.com/photo-1746893538091-35311c25c1de?auto=format&fit=crop&w=1200&q=75', alt: 'The Museum of the Future in Dubai', credit: 'Beth Macdonald / Unsplash' },
     likes: 24, comments: 0, shares: 5 },
   { id: 'j3', kind: 'job', org: 'Atlas Logistics', orgType: 'Logistics', logo: 'initials', color: '#f2dfc4', date: '1 week ago',
     text: 'Kick-start your career in supply chain with our paid internship programme.',
